@@ -38,7 +38,10 @@ main { padding:8px 10px 20px; }
 nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin:12px 0 4px; }
 button { font:bold .85rem Tahoma, Verdana, sans-serif; background:#d4d0c8; color:#000; border:3px outset #fff; padding:3px 9px; cursor:pointer; }
 button[aria-pressed="true"] { border-style:inset; background:var(--albero); }
-h2 { margin:20px 0 8px; padding:3px 8px; font:bold 1.05rem Tahoma, Verdana, sans-serif; color:#fff;
+#dias { position:sticky; top:0; z-index:1; flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; margin:8px -10px 0;
+        padding:6px 10px; background:var(--cal); border-bottom:3px ridge var(--albero); }
+#dias button { flex:none; padding:6px 10px; }
+h2 { scroll-margin-top:52px; margin:20px 0 8px; padding:3px 8px; font:bold 1.05rem Tahoma, Verdana, sans-serif; color:#fff;
      background:linear-gradient(90deg, var(--cobalto), #5a8fe0); border:2px outset #9ab8ff; }
 h2::before { content:"💃 "; }
 article { background:#fff; border:3px ridge var(--albero); padding:8px 10px; margin-bottom:8px; }
@@ -68,6 +71,7 @@ footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
     <p class="estado" id="actualizada"></p>
     <div style="text-align:center"><span class="aviso" id="aviso"></span></div>
     <nav id="filtros"></nav>
+    <nav id="dias" aria-label="Ir a un día"></nav>
     <div id="lista"></div>
     <p style="text-align:center"><button id="copiar">Copiar mis marcas</button></p>
   </main>
@@ -126,7 +130,8 @@ function pintar() {
     .map(e => ({...e, fechas: e.fechas.filter(f => f >= hoyLocal())}))
     .filter(e => e.fechas.length)
     .map(e => ({...e, fecha: e.fechas[0]}))
-    .sort((a, b) => (a.fecha + (a.hora || "")).localeCompare(b.fecha + (b.hora || "")));
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.categoria === "exposicion") - (b.categoria === "exposicion")
+                    || (a.hora || "").localeCompare(b.hora || ""));
   const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria)), "fuera"];
   document.getElementById("filtros").replaceChildren(...cats.map(c =>
     boton(c === "todo" ? "Tó" : c === "interesa" ? "★ Lo mío" : c === "fuera" ? "✕ Descartado" : NOMBRES[c] || c, c === filtro,
@@ -138,7 +143,12 @@ function pintar() {
   if (!visibles.length) lista.append(nodo("p", "Aquí no hay ná todavía.", "estado"));
   let dia = null;
   for (const e of visibles) {
-    if (e.fecha !== dia) { dia = e.fecha; lista.append(nodo("h2", tituloDia(dia))); }
+    if (e.fecha !== dia) {
+      dia = e.fecha;
+      const h = nodo("h2", tituloDia(dia));
+      h.id = "d-" + dia;
+      lista.append(h);
+    }
     const a = nodo("article");
     a.append(nodo("h3", e.titulo), nodo("p", [e.hora, e.lugar].filter(Boolean).join(" · "), "datos"), nodo("p", entrada(e), "datos"));
     if (e.fechas.length > 1) a.append(nodo("p", "También: " + e.fechas.slice(1)
@@ -163,6 +173,20 @@ function pintar() {
     a.append(pie);
     lista.append(a);
   }
+  pintarDias();
+}
+// Atajos a los próximos días con algo: salta, no filtra, así se sigue bajando hacia los siguientes.
+function pintarDias() {
+  const hoy = hoyLocal();
+  const manana = new Date(Date.parse(hoy) + 864e5).toISOString().slice(0, 10);
+  const titulos = [...document.querySelectorAll("#lista h2")].slice(0, 14);
+  document.getElementById("dias").replaceChildren(...titulos.map(h => {
+    const iso = h.id.slice(2);
+    const corto = new Date(iso + "T12:00:00").toLocaleDateString("es-ES", {weekday:"short", day:"numeric"});
+    const b = nodo("button", iso === hoy ? "Hoy" : iso === manana ? "Mañana" : corto);
+    b.onclick = () => h.scrollIntoView();
+    return b;
+  }));
 }
 const hoy = DATOS.eventos.filter(e => e.fecha === hoyLocal()).map(e => e.titulo + " (" + e.lugar + ")");
 document.getElementById("cinta").textContent =
