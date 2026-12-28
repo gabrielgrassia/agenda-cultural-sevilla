@@ -4,40 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Agenda cultural de Sevilla</title>
+<title>~*~ La Agenda de Sevilla ~*~</title>
 <style>
-:root { --fondo:#faf7f2; --tarjeta:#fff; --texto:#221f1c; --suave:#6f675e; --linea:#e7e0d6; --acento:#9a3b26; }
-@media (prefers-color-scheme: dark) {
-  :root { --fondo:#171513; --tarjeta:#211e1b; --texto:#eee8df; --suave:#a89e92; --linea:#35302b; --acento:#e58a6d; }
-}
+/* Portal de 1999 montado en una caseta de feria: lunares, toldo, azulejo y botones biselados. */
+:root { --albero:#e8b23a; --almagre:#9b1b1b; --cal:#fff8e1; --verde:#0b6b3a; --cobalto:#12329b; --tinta:#1a1005; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.45 system-ui, sans-serif; }
-main { max-width:640px; margin:0 auto; padding:20px 14px 60px; }
-h1 { font:600 1.6rem Georgia, serif; margin:0 0 2px; }
-h2 { font:600 1.05rem Georgia, serif; margin:26px 0 8px; color:var(--acento); }
-.suave { color:var(--suave); font-size:.85rem; }
-.aviso { color:var(--acento); font-size:.9rem; margin-top:8px; }
-nav { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
-button { font:inherit; font-size:.85rem; border:1px solid var(--linea); background:var(--tarjeta); color:var(--texto);
-         border-radius:999px; padding:5px 12px; cursor:pointer; }
-button[aria-pressed="true"] { background:var(--acento); border-color:var(--acento); color:var(--fondo); }
-article { background:var(--tarjeta); border:1px solid var(--linea); border-radius:12px; padding:12px 14px; margin-bottom:8px; }
-article h3 { margin:0; font-size:1rem; }
-article p { margin:4px 0 0; }
-.pie { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; }
-a { color:var(--acento); }
+body { margin:0; color:var(--tinta); font:16px/1.35 "Times New Roman", Times, serif; background:var(--almagre)
+       radial-gradient(circle, var(--cal) 0 5px, transparent 6px) 0 0/34px 34px; }
+a { color:#0000cc; } a:visited { color:#551a8b; }
+.ventana { max-width:640px; margin:0 auto; background:var(--cal); border:4px ridge var(--albero); }
+.toldo { height:34px; background:repeating-linear-gradient(90deg, var(--verde) 0 26px, #fff 26px 52px);
+         -webkit-mask:radial-gradient(13px at 13px 21px, #000 98%, #0000) 0 0/26px 100% repeat-x,
+                      linear-gradient(#000 0 0) top/100% 22px no-repeat; }
+.farolillos { display:flex; justify-content:space-around; border-top:2px solid var(--tinta); margin:4px 8px 0; }
+.farolillos i { width:18px; height:24px; margin-top:5px; border-radius:50%; position:relative; animation:mece 2.4s ease-in-out infinite alternate;
+  background:repeating-linear-gradient(90deg,#0002 0 3px,#0000 3px 6px), var(--c); border-top:4px solid var(--tinta); border-bottom:4px solid var(--tinta); }
+.farolillos i:nth-child(even) { animation-delay:-1.2s; }
+@keyframes mece { from { transform:rotate(-9deg); } to { transform:rotate(9deg); } }
+header { text-align:center; padding:6px 10px 10px; }
+h1 { margin:6px 0 0; font:italic 900 clamp(2rem, 10vw, 3.1rem)/1 "Times New Roman", serif; color:var(--albero);
+     -webkit-text-stroke:1.5px var(--tinta); text-shadow:2px 2px 0 var(--almagre), 4px 4px 0 var(--almagre), 6px 6px 0 var(--tinta); }
+.sub { margin-top:10px; font:bold 1rem "Comic Sans MS", "Comic Neue", cursive; color:var(--cobalto); }
+.nodo { display:inline-block; font:bold 1.1rem Georgia, serif; color:var(--almagre); letter-spacing:2px; }
+.azulejo { height:28px; border-block:3px solid var(--cobalto); background:#fff
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 1 27 14 14 27 1 14Z' fill='%2312329b'/%3E%3Ccircle cx='14' cy='14' r='7' fill='%23e8b23a'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%230b6b3a'/%3E%3Cpath d='M0 0h7L0 7ZM28 0v7l-7-7ZM28 28h-7l7-7ZM0 28v-7l7 7Z' fill='%2312329b'/%3E%3C/svg%3E") repeat-x center; }
+.marquesina { overflow:hidden; white-space:nowrap; background:#000; color:#0f0; font:bold .95rem "Courier New", monospace; padding:3px 0; }
+.marquesina span { display:inline-block; padding-left:100%; animation:corre 30s linear infinite; }
+@keyframes corre { to { transform:translateX(-100%); } }
+main { padding:8px 10px 20px; }
+.estado { font:.8rem "Courier New", monospace; text-align:center; }
+.aviso { color:#fff; background:#c00; border:2px outset #f66; font:bold .85rem "Comic Sans MS", cursive; padding:2px 8px; display:inline-block; }
+.aviso:empty { display:none; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin:12px 0 4px; }
+button { font:bold .85rem Tahoma, Verdana, sans-serif; background:#d4d0c8; color:#000; border:3px outset #fff; padding:3px 9px; cursor:pointer; }
+button[aria-pressed="true"] { border-style:inset; background:var(--albero); }
+h2 { margin:20px 0 8px; padding:3px 8px; font:bold 1.05rem Tahoma, Verdana, sans-serif; color:#fff;
+     background:linear-gradient(90deg, var(--cobalto), #5a8fe0); border:2px outset #9ab8ff; }
+h2::before { content:"💃 "; }
+article { background:#fff; border:3px ridge var(--albero); padding:8px 10px; margin-bottom:8px; }
+article h3 { margin:0; font-size:1.2rem; color:var(--almagre); }
+article p { margin:3px 0 0; }
+.datos { font:bold .82rem Verdana, sans-serif; color:var(--verde); }
+.duda { font:italic .85rem "Comic Sans MS", cursive; color:#c00; }
+.pie { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:.95rem; }
+footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
+.chapas { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:8px; }
+.chapas b { width:104px; font:bold 9px/1.2 Verdana, sans-serif; padding:5px 2px; border:2px outset #ccc; background:var(--cobalto); color:#fff; }
+.chapas b:nth-child(2) { background:var(--albero); color:#000; }
+.chapas b:nth-child(3) { background:var(--verde); }
+@media (prefers-reduced-motion: reduce) { .farolillos i, .marquesina span { animation:none; } .marquesina span { padding-left:8px; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Agenda cultural de Sevilla</h1>
-  <div class="suave" id="actualizada"></div>
-  <div class="aviso" id="aviso"></div>
-  <nav id="filtros"></nav>
-  <div id="lista"></div>
-</main>
+<div class="ventana">
+  <div class="toldo"></div>
+  <div class="farolillos" aria-hidden="true">
+    <i style="--c:#d6202a"></i><i style="--c:#fff"></i><i style="--c:#f3c623"></i><i style="--c:#0b8a46"></i>
+    <i style="--c:#d6202a"></i><i style="--c:#fff"></i><i style="--c:#f3c623"></i><i style="--c:#0b8a46"></i>
+  </div>
+  <header>
+    <h1>La Agenda<br>de Sevilla</h1>
+    <div class="sub">★ jams, conciertos y saraos, mi arma ★</div>
+  </header>
+  <div class="azulejo"></div>
+  <div class="marquesina"><span id="cinta"></span></div>
+  <main>
+    <p class="estado" id="actualizada"></p>
+    <div style="text-align:center"><span class="aviso" id="aviso"></span></div>
+    <nav id="filtros"></nav>
+    <div id="lista"></div>
+  </main>
+  <div class="azulejo"></div>
+  <footer>
+    <div class="nodo">NO8DO</div>
+    <div>Hecho en Sevilla con arte y con mucha calor.</div>
+    <div class="chapas"><b>SE VE MEJOR A<br>800×600</b><b>OLÉ<br>SIN COOKIES</b><b>HECHO EN<br>TRIANA (casi)</b></div>
+  </footer>
+</div>
 <script>
-const DATOS = {"actualizada": "2026-12-28", "completa": false, "eventos": [{"fecha": "2026-12-28", "hora": "19:30", "titulo": "Gala Navideña by Orión Scenic", "lugar": "Malandar Music Club, Torneo 43, Sevilla", "categoria": "concierto", "precio": null, "detalle": "Orión Scenic celebra su primer aniversario como compañía con canciones navideñas y festivas, sorpresas y rifas. Apertura 19:30h.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/p/DhPwpxSDnUU/"}, {"fecha": "2026-12-28", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-29", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2026-12-29", "hora": "23:30", "titulo": "Jam Session", "lugar": "La Sra Pop", "categoria": "jam", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-30", "hora": "21:00", "titulo": "O'Funk'illo - Concierto especial de Navidad", "lugar": "Malandar Music Club, Av. Torneo 43", "categoria": "concierto", "precio": null, "detalle": "La banda sevillana O'Funk'illo presenta su mezcla de funk, rock y soul en un concierto especial de Navidad. Apertura a las 21:00.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/reel/DhPw_-vDoNn/"}, {"fecha": "2026-12-30", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-31", "hora": "17:00", "titulo": "Bajocuerda - Concierto de Tardevieja 2026", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "concierto", "precio": "7€", "detalle": "Concierto de Bajocuerda en Tardevieja, de 17 a 20 h. Entradas agotadas (sold out), taquilla cerrada.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfejRth_5C/"}, {"fecha": "2027-01-02", "hora": "18:00", "titulo": "Karaoke Tregua", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "otro", "precio": "Entrada libre", "detalle": "Karaoke de 18 a 21h.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/Dhfeg50hguu/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Canción de autor: Ramón Maes y NándezGarcía", "lugar": "La Tregua, C/ Evangelista 57, Triana (Sevilla)", "categoria": "concierto", "precio": "Entrada libre", "detalle": "Canción de autor con Ramón Maes y NándezGarcía.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfeedLB0RS/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-03", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-05", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2027-01-10", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-10", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-02-13", "hora": "21:30", "titulo": "Scars of Oblivion presenta Edge of Extinction + Apocryphal Verses", "lugar": "Sala Hollander, C/ Uranio 6, P.I. Calonge, Sevilla", "categoria": "concierto", "precio": "8€ anticipada + gastos / 12€ taquilla", "detalle": "Scars of Oblivion (deathcore melódico, Madrid) presentan nuevo EP, con Apocryphal Verses (deathcore y hardcore, Sevilla) como invitados. La hora indicada es la apertura de puertas.", "dudoso": false, "enlace": "https://www.instagram.com/salahollander/p/DhAPgJzDi6V/"}]};
+const DATOS = {"actualizada": "2026-12-28", "completa": false, "eventos": [{"fecha": "2026-12-28", "hora": null, "titulo": "Circa: Duck Pond", "lugar": "Teatro de la Maestranza", "categoria": "otro", "precio": null, "detalle": "Espectáculo familiar de Circa con danza y acrobacias.", "dudoso": false, "enlace": "https://www.instagram.com/teatrodelamaestranza/p/DgXno9HoSqh/"}, {"fecha": "2026-12-28", "hora": "19:30", "titulo": "Gala Navideña by Orión Scenic", "lugar": "Malandar Music Club, Torneo 43, Sevilla", "categoria": "concierto", "precio": null, "detalle": "Orión Scenic celebra su primer aniversario como compañía con canciones navideñas y festivas, sorpresas y rifas. Apertura 19:30h.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/p/DhPwpxSDnUU/"}, {"fecha": "2026-12-28", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-29", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2026-12-29", "hora": "23:30", "titulo": "Jam Session", "lugar": "La Sra Pop", "categoria": "jam", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-30", "hora": "21:00", "titulo": "O'Funk'illo - Concierto especial de Navidad", "lugar": "Malandar Music Club, Av. Torneo 43", "categoria": "concierto", "precio": null, "detalle": "La banda sevillana O'Funk'illo presenta su mezcla de funk, rock y soul en un concierto especial de Navidad. Apertura a las 21:00.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/reel/DhPw_-vDoNn/"}, {"fecha": "2026-12-30", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-31", "hora": "17:00", "titulo": "Bajocuerda - Concierto de Tardevieja 2026", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "concierto", "precio": "7€", "detalle": "Concierto de Bajocuerda en Tardevieja, de 17 a 20 h. Entradas agotadas (sold out), taquilla cerrada.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfejRth_5C/"}, {"fecha": "2027-01-02", "hora": "18:00", "titulo": "Karaoke Tregua", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "otro", "precio": "Entrada libre", "detalle": "Karaoke de 18 a 21h.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/Dhfeg50hguu/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Canción de autor: Ramón Maes y NándezGarcía", "lugar": "La Tregua, C/ Evangelista 57, Triana (Sevilla)", "categoria": "concierto", "precio": "Entrada libre", "detalle": "Canción de autor con Ramón Maes y NándezGarcía.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfeedLB0RS/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-03", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-05", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2027-01-10", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-10", "hora": "19:00", "titulo": "Un monstruo viene a verme", "lugar": "Teatro Central", "categoria": "teatro", "precio": null, "detalle": "Obra de la compañía LaJoven, con encuentro con el público tras la función. La publicación indica también «DOM 11 ENE», pero el domingo es 10 de enero de 2027.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhNNqP4QUKT/"}, {"fecha": "2027-01-10", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-11", "hora": null, "titulo": "Un monstruo viene a verme", "lugar": "Teatro Central", "categoria": "teatro", "precio": null, "detalle": "LaJoven. Teatro para jóvenes sobre el tránsito de la infancia a la madurez.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-12", "hora": null, "titulo": "Vuelven las sesiones de jazz en el Bar Americano", "lugar": "Bar Americano, Hotel Alfonso XIII", "categoria": "concierto", "precio": null, "detalle": "Se retoman las sesiones de jazz en directo tras el parón navideño.", "dudoso": true, "enlace": "https://www.instagram.com/hotelalfonsoxiii/p/Dg94AjkE0Y-/"}, {"fecha": "2027-01-15", "hora": null, "titulo": "AFRICA MOMENT: Hatched Ensemble", "lugar": "Teatro Central", "categoria": "otro", "precio": null, "detalle": "Danza de la coreógrafa sudafricana Mamela Nyamza, entre el ballet y la danza contemporánea.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-16", "hora": null, "titulo": "AFRICA MOMENT: Hatched Ensemble", "lugar": "Teatro Central", "categoria": "otro", "precio": null, "detalle": "Danza de la coreógrafa sudafricana Mamela Nyamza, entre el ballet y la danza contemporánea.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-22", "hora": null, "titulo": "Dysphoria", "lugar": "Teatro Central", "categoria": "teatro", "precio": null, "detalle": "Histrión Teatro. Una defensa de la identidad personal y los derechos humanos.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-22", "hora": null, "titulo": "GAZE", "lugar": "Teatro Central", "categoria": "otro", "precio": null, "detalle": "Estreno de Bea Lamadrid Bayón sobre nuestros roles como observadores y participantes.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-23", "hora": null, "titulo": "Dysphoria", "lugar": "Teatro Central", "categoria": "teatro", "precio": null, "detalle": "Histrión Teatro. Una defensa de la identidad personal y los derechos humanos. Función accesible.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-23", "hora": null, "titulo": "GAZE", "lugar": "Teatro Central", "categoria": "otro", "precio": null, "detalle": "Estreno de Bea Lamadrid Bayón sobre nuestros roles como observadores y participantes.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-28", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 1 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-01-29", "hora": null, "titulo": "ZAPPA", "lugar": "Teatro Central", "categoria": "concierto", "precio": null, "detalle": "Real Orquesta Sinfónica de Sevilla y Daahoud Salim Quintet interpretan el cancionero de Zappa.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-01-30", "hora": null, "titulo": "ZAPPA", "lugar": "Teatro Central", "categoria": "concierto", "precio": null, "detalle": "Real Orquesta Sinfónica de Sevilla y Daahoud Salim Quintet interpretan el cancionero de Zappa.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/Dg93yS7JtQQ/"}, {"fecha": "2027-02-04", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 2 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-02-11", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 3 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-02-13", "hora": "21:30", "titulo": "Scars of Oblivion presenta Edge of Extinction + Apocryphal Verses", "lugar": "Sala Hollander, C/ Uranio 6, P.I. Calonge, Sevilla", "categoria": "concierto", "precio": "8€ anticipada + gastos / 12€ taquilla", "detalle": "Scars of Oblivion (deathcore melódico, Madrid) presentan nuevo EP, con Apocryphal Verses (deathcore y hardcore, Sevilla) como invitados. La hora indicada es la apertura de puertas.", "dudoso": false, "enlace": "https://www.instagram.com/salahollander/p/DhAPgJzDi6V/"}, {"fecha": "2027-02-19", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 4 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-02-25", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 5 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-03-10", "hora": null, "titulo": "Laboratorio Antropoloops (sesión 6 de 6)", "lugar": "Teatro Central y Almensilla", "categoria": "taller", "precio": null, "detalle": "Laboratorio de creación musical con sonidos de los espectáculos, en horario de mañana. Requiere inscripción y asistir a las seis sesiones.", "dudoso": true, "enlace": "https://www.instagram.com/teatro.central/p/DhFYdPXBbEV/"}, {"fecha": "2027-05-08", "hora": null, "titulo": "Las gratitudes", "lugar": "Teatro Central", "categoria": "teatro", "precio": null, "detalle": "Función accesible de la programación del Teatro Central.", "dudoso": false, "enlace": "https://www.instagram.com/teatro.central/p/DhPrleKPQ17/"}]};
 const NOMBRES = {concierto:"Conciertos", jam:"Jams", teatro:"Teatro", exposicion:"Exposiciones",
                  poesia:"Poesía", cine:"Cine", taller:"Talleres", otro:"Otros"};
 const clave = e => [e.fecha, e.hora, e.titulo].join("|");
@@ -66,24 +111,24 @@ function pintar() {
   const futuros = DATOS.eventos.filter(e => e.fecha >= hoyLocal());
   const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria))];
   document.getElementById("filtros").replaceChildren(...cats.map(c =>
-    boton(c === "todo" ? "Todo" : c === "interesa" ? "Me interesa" : NOMBRES[c] || c, c === filtro,
+    boton(c === "todo" ? "Tó" : c === "interesa" ? "★ Lo mío" : NOMBRES[c] || c, c === filtro,
           () => { filtro = c; pintar(); })));
   const visibles = futuros.filter(e => filtro === "todo" || (filtro === "interesa" ? marcados.has(clave(e)) : e.categoria === filtro));
   const lista = document.getElementById("lista");
   lista.replaceChildren();
-  if (!visibles.length) lista.append(nodo("p", "No hay eventos que mostrar.", "suave"));
+  if (!visibles.length) lista.append(nodo("p", "Aquí no hay ná todavía.", "estado"));
   let dia = null;
   for (const e of visibles) {
     if (e.fecha !== dia) { dia = e.fecha; lista.append(nodo("h2", tituloDia(dia))); }
     const a = nodo("article");
-    a.append(nodo("h3", e.titulo), nodo("p", [e.hora, e.lugar, e.precio].filter(Boolean).join(" · "), "suave"));
+    a.append(nodo("h3", e.titulo), nodo("p", [e.hora, e.lugar, e.precio].filter(Boolean).join(" · "), "datos"));
     if (e.detalle) a.append(nodo("p", e.detalle));
-    if (e.dudoso) a.append(nodo("p", "Fecha u hora por comprobar", "aviso"));
+    if (e.dudoso) a.append(nodo("p", "¡Ojo! Fecha u hora por comprobar", "duda"));
     const pie = nodo("div", "", "pie");
-    const enlace = nodo(e.enlace ? "a" : "span", e.enlace ? "Ver publicación" : "");
+    const enlace = nodo(e.enlace ? "a" : "span", e.enlace ? "👉 Ver publicación" : "");
     if (e.enlace) { enlace.href = e.enlace; enlace.target = "_blank"; enlace.rel = "noopener"; }
     const k = clave(e);
-    pie.append(enlace, boton("Me interesa", marcados.has(k), () => {
+    pie.append(enlace, boton(marcados.has(k) ? "★ ¡Voy!" : "☆ Me lo apunto", marcados.has(k), () => {
       marcados.has(k) ? marcados.delete(k) : marcados.add(k);
       try { localStorage.setItem("interesa", JSON.stringify([...marcados])); } catch {}
       pintar();
@@ -92,11 +137,14 @@ function pintar() {
     lista.append(a);
   }
 }
+const hoy = DATOS.eventos.filter(e => e.fecha === hoyLocal()).map(e => e.titulo + " (" + e.lugar + ")");
+document.getElementById("cinta").textContent =
+  "+++ ¡Bienvenío a la Agenda de Sevilla! +++ " + (hoy.length ? "HOY: " + hoy.join(" ~ ") : "Hoy no hay ná apuntao: tira pa la Alameda") + " +++";
 const vieja = (Date.parse(hoyLocal()) - Date.parse(DATOS.actualizada)) / 864e5;
-document.getElementById("actualizada").textContent = "Actualizada el " + tituloDia(DATOS.actualizada).toLowerCase();
+document.getElementById("actualizada").textContent = "Última actualización: " + tituloDia(DATOS.actualizada).toLowerCase();
 document.getElementById("aviso").textContent =
-  vieja > 2 ? "Lleva varios días sin actualizarse: puede faltar algo." :
-  DATOS.completa ? "" : "La última actualización quedó incompleta: puede faltar algo.";
+  vieja > 2 ? "¡Ojo! Lleva varios días sin actualizarse" :
+  DATOS.completa ? "" : "🚧 EN OBRAS: puede faltar algo 🚧";
 pintar();
 </script>
 </body>
