@@ -48,10 +48,6 @@ article p { margin:3px 0 0; }
 .duda { font:italic .85rem "Comic Sans MS", cursive; color:#c00; }
 .pie { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:.95rem; }
 footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
-.chapas { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:8px; }
-.chapas b { width:104px; font:bold 9px/1.2 Verdana, sans-serif; padding:5px 2px; border:2px outset #ccc; background:var(--cobalto); color:#fff; }
-.chapas b:nth-child(2) { background:var(--albero); color:#000; }
-.chapas b:nth-child(3) { background:var(--verde); }
 @media (prefers-reduced-motion: reduce) { .farolillos i, .marquesina span { animation:none; } .marquesina span { padding-left:8px; } }
 </style>
 </head>
@@ -77,8 +73,6 @@ footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
   <div class="azulejo"></div>
   <footer>
     <div class="nodo">NO8DO</div>
-    <div>Hecho en Sevilla con arte y con mucha calor.</div>
-    <div class="chapas"><b>SE VE MEJOR A<br>800×600</b><b>OLÉ<br>SIN COOKIES</b><b>HECHO EN<br>TRIANA (casi)</b></div>
   </footer>
 </div>
 <script>
@@ -147,6 +141,8 @@ function pintar() {
 const hoy = DATOS.eventos.filter(e => e.fecha === hoyLocal()).map(e => e.titulo + " (" + e.lugar + ")");
 document.getElementById("cinta").textContent =
   "+++ ¡Bienvenío a la Agenda de Sevilla! +++ " + (hoy.length ? "HOY: " + hoy.join(" ~ ") : "Hoy no hay ná apuntao: tira pa la Alameda") + " +++";
+const cinta = document.getElementById("cinta");
+cinta.style.animationDuration = cinta.offsetWidth / 55 + "s";
 const vieja = (Date.parse(hoyLocal()) - Date.parse(DATOS.actualizada)) / 864e5;
 document.getElementById("actualizada").textContent = "Última actualización: " + tituloDia(DATOS.actualizada).toLowerCase();
 document.getElementById("aviso").textContent =
