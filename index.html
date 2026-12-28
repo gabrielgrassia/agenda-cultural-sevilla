@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agenda cultural de Sevilla</title>
+<style>
+:root { --fondo:#faf7f2; --tarjeta:#fff; --texto:#221f1c; --suave:#6f675e; --linea:#e7e0d6; --acento:#9a3b26; }
+@media (prefers-color-scheme: dark) {
+  :root { --fondo:#171513; --tarjeta:#211e1b; --texto:#eee8df; --suave:#a89e92; --linea:#35302b; --acento:#e58a6d; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.45 system-ui, sans-serif; }
+main { max-width:640px; margin:0 auto; padding:20px 14px 60px; }
+h1 { font:600 1.6rem Georgia, serif; margin:0 0 2px; }
+h2 { font:600 1.05rem Georgia, serif; margin:26px 0 8px; color:var(--acento); }
+.suave { color:var(--suave); font-size:.85rem; }
+.aviso { color:var(--acento); font-size:.9rem; margin-top:8px; }
+nav { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+button { font:inherit; font-size:.85rem; border:1px solid var(--linea); background:var(--tarjeta); color:var(--texto);
+         border-radius:999px; padding:5px 12px; cursor:pointer; }
+button[aria-pressed="true"] { background:var(--acento); border-color:var(--acento); color:var(--fondo); }
+article { background:var(--tarjeta); border:1px solid var(--linea); border-radius:12px; padding:12px 14px; margin-bottom:8px; }
+article h3 { margin:0; font-size:1rem; }
+article p { margin:4px 0 0; }
+.pie { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; }
+a { color:var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Agenda cultural de Sevilla</h1>
+  <div class="suave" id="actualizada"></div>
+  <div class="aviso" id="aviso"></div>
+  <nav id="filtros"></nav>
+  <div id="lista"></div>
+</main>
+<script>
+const DATOS = {"actualizada": "2026-12-28", "completa": false, "eventos": [{"fecha": "2026-12-28", "hora": "19:30", "titulo": "Gala Navideña by Orión Scenic", "lugar": "Malandar Music Club, Torneo 43, Sevilla", "categoria": "concierto", "precio": null, "detalle": "Orión Scenic celebra su primer aniversario como compañía con canciones navideñas y festivas, sorpresas y rifas. Apertura 19:30h.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/p/DhPwpxSDnUU/"}, {"fecha": "2026-12-28", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-29", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2026-12-29", "hora": "23:30", "titulo": "Jam Session", "lugar": "La Sra Pop", "categoria": "jam", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-30", "hora": "21:00", "titulo": "O'Funk'illo - Concierto especial de Navidad", "lugar": "Malandar Music Club, Av. Torneo 43", "categoria": "concierto", "precio": null, "detalle": "La banda sevillana O'Funk'illo presenta su mezcla de funk, rock y soul en un concierto especial de Navidad. Apertura a las 21:00.", "dudoso": false, "enlace": "https://www.instagram.com/malandarmusic.club/reel/DhPw_-vDoNn/"}, {"fecha": "2026-12-30", "hora": "21:30", "titulo": "Micro Abierto", "lugar": "La Sra Pop", "categoria": "otro", "precio": null, "detalle": null, "dudoso": false, "enlace": "https://www.instagram.com/lasrapop/p/Dgvqb-igsKb/"}, {"fecha": "2026-12-31", "hora": "17:00", "titulo": "Bajocuerda - Concierto de Tardevieja 2026", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "concierto", "precio": "7€", "detalle": "Concierto de Bajocuerda en Tardevieja, de 17 a 20 h. Entradas agotadas (sold out), taquilla cerrada.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfejRth_5C/"}, {"fecha": "2027-01-02", "hora": "18:00", "titulo": "Karaoke Tregua", "lugar": "La Tregua, C/ Evangelista 57, Triana, Sevilla", "categoria": "otro", "precio": "Entrada libre", "detalle": "Karaoke de 18 a 21h.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/Dhfeg50hguu/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Canción de autor: Ramón Maes y NándezGarcía", "lugar": "La Tregua, C/ Evangelista 57, Triana (Sevilla)", "categoria": "concierto", "precio": "Entrada libre", "detalle": "Canción de autor con Ramón Maes y NándezGarcía.", "dudoso": false, "enlace": "https://www.instagram.com/latreguasevilla/p/DhfeedLB0RS/"}, {"fecha": "2027-01-03", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-03", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-05", "hora": null, "titulo": "Música en directo durante la cena", "lugar": "conTenedor, San Luis, 50", "categoria": "concierto", "precio": null, "detalle": "Música en directo los martes durante la cena.", "dudoso": true, "enlace": "https://www.instagram.com/contenedor.restaurante/p/DhAl8vrjmdb/"}, {"fecha": "2027-01-10", "hora": "18:00", "titulo": "Proyecto Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de improvisación electrónica y experimentación sonora (18:00-20:30), dirigida por Miguelo Delgado con un artista invitado.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-01-10", "hora": "20:30", "titulo": "La Jam Mutante", "lugar": "Bar Mutante, C/ Fresa, 15, Alameda de Hércules, Sevilla", "categoria": "jam", "precio": "Gratis", "detalle": "Jam de música en directo (20:30-00:00) con Pepe Frías, Rafa Arregui y Raúl Medina.", "dudoso": false, "enlace": "https://www.instagram.com/mutante_sevilla/p/DhBJWzepXxX/"}, {"fecha": "2027-02-13", "hora": "21:30", "titulo": "Scars of Oblivion presenta Edge of Extinction + Apocryphal Verses", "lugar": "Sala Hollander, C/ Uranio 6, P.I. Calonge, Sevilla", "categoria": "concierto", "precio": "8€ anticipada + gastos / 12€ taquilla", "detalle": "Scars of Oblivion (deathcore melódico, Madrid) presentan nuevo EP, con Apocryphal Verses (deathcore y hardcore, Sevilla) como invitados. La hora indicada es la apertura de puertas.", "dudoso": false, "enlace": "https://www.instagram.com/salahollander/p/DhAPgJzDi6V/"}]};
+const NOMBRES = {concierto:"Conciertos", jam:"Jams", teatro:"Teatro", exposicion:"Exposiciones",
+                 poesia:"Poesía", cine:"Cine", taller:"Talleres", otro:"Otros"};
+const clave = e => [e.fecha, e.hora, e.titulo].join("|");
+let marcados = new Set();
+try { marcados = new Set(JSON.parse(localStorage.getItem("interesa") || "[]")); } catch {}
+let filtro = "todo";
+
+function nodo(etiqueta, texto, clase) {
+  const n = document.createElement(etiqueta);
+  if (texto) n.textContent = texto;
+  if (clase) n.className = clase;
+  return n;
+}
+function hoyLocal() { return new Date().toLocaleDateString("sv"); }
+function tituloDia(iso) {
+  const t = new Date(iso + "T12:00:00").toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"long"});
+  return t[0].toUpperCase() + t.slice(1);
+}
+function boton(texto, pulsado, alPulsar) {
+  const b = nodo("button", texto);
+  b.setAttribute("aria-pressed", pulsado);
+  b.onclick = alPulsar;
+  return b;
+}
+function pintar() {
+  const futuros = DATOS.eventos.filter(e => e.fecha >= hoyLocal());
+  const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria))];
+  document.getElementById("filtros").replaceChildren(...cats.map(c =>
+    boton(c === "todo" ? "Todo" : c === "interesa" ? "Me interesa" : NOMBRES[c] || c, c === filtro,
+          () => { filtro = c; pintar(); })));
+  const visibles = futuros.filter(e => filtro === "todo" || (filtro === "interesa" ? marcados.has(clave(e)) : e.categoria === filtro));
+  const lista = document.getElementById("lista");
+  lista.replaceChildren();
+  if (!visibles.length) lista.append(nodo("p", "No hay eventos que mostrar.", "suave"));
+  let dia = null;
+  for (const e of visibles) {
+    if (e.fecha !== dia) { dia = e.fecha; lista.append(nodo("h2", tituloDia(dia))); }
+    const a = nodo("article");
+    a.append(nodo("h3", e.titulo), nodo("p", [e.hora, e.lugar, e.precio].filter(Boolean).join(" · "), "suave"));
+    if (e.detalle) a.append(nodo("p", e.detalle));
+    if (e.dudoso) a.append(nodo("p", "Fecha u hora por comprobar", "aviso"));
+    const pie = nodo("div", "", "pie");
+    const enlace = nodo(e.enlace ? "a" : "span", e.enlace ? "Ver publicación" : "");
+    if (e.enlace) { enlace.href = e.enlace; enlace.target = "_blank"; enlace.rel = "noopener"; }
+    const k = clave(e);
+    pie.append(enlace, boton("Me interesa", marcados.has(k), () => {
+      marcados.has(k) ? marcados.delete(k) : marcados.add(k);
+      try { localStorage.setItem("interesa", JSON.stringify([...marcados])); } catch {}
+      pintar();
+    }));
+    a.append(pie);
+    lista.append(a);
+  }
+}
+const vieja = (Date.parse(hoyLocal()) - Date.parse(DATOS.actualizada)) / 864e5;
+document.getElementById("actualizada").textContent = "Actualizada el " + tituloDia(DATOS.actualizada).toLowerCase();
+document.getElementById("aviso").textContent =
+  vieja > 2 ? "Lleva varios días sin actualizarse: puede faltar algo." :
+  DATOS.completa ? "" : "La última actualización quedó incompleta: puede faltar algo.";
+pintar();
+</script>
+</body>
+</html>
