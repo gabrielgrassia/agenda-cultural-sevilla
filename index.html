@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>La Agenda de Sevilla</title>
+<title>~*~ La Agenda de Sevilla ~*~</title>
 <style>
 /* Portal de 1999 montado en una caseta de feria: lunares, toldo, azulejo y botones biselados. */
 :root { --albero:#e8b23a; --almagre:#9b1b1b; --cal:#fff8e1; --verde:#0b6b3a; --cobalto:#12329b; --tinta:#1a1005; }
@@ -63,7 +63,7 @@ footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
   </div>
   <header>
     <h1>La Agenda<br>de Sevilla</h1>
-    <div class="sub">★ jams, conciertos, teatro y lo que surja ★</div>
+    <div class="sub">★ jams, conciertos y saraos, mi arma ★</div>
   </header>
   <div class="azulejo"></div>
   <div class="marquesina"><span id="cinta"></span></div>
@@ -76,8 +76,8 @@ footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
   <div class="azulejo"></div>
   <footer>
     <div class="nodo">NO8DO</div>
-    <div>Hecho en Sevilla.</div>
-    <div class="chapas"><b>SE VE MEJOR A<br>800×600</b><b>SIN<br>COOKIES</b></div>
+    <div>Hecho en Sevilla con arte y con mucha calor.</div>
+    <div class="chapas"><b>SE VE MEJOR A<br>800×600</b><b>OLÉ<br>SIN COOKIES</b><b>HECHO EN<br>TRIANA (casi)</b></div>
   </footer>
 </div>
 <script>
@@ -110,24 +110,24 @@ function pintar() {
   const futuros = DATOS.eventos.filter(e => e.fecha >= hoyLocal());
   const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria))];
   document.getElementById("filtros").replaceChildren(...cats.map(c =>
-    boton(c === "todo" ? "Todo" : c === "interesa" ? "★ Lo mío" : NOMBRES[c] || c, c === filtro,
+    boton(c === "todo" ? "Tó" : c === "interesa" ? "★ Lo mío" : NOMBRES[c] || c, c === filtro,
           () => { filtro = c; pintar(); })));
   const visibles = futuros.filter(e => filtro === "todo" || (filtro === "interesa" ? marcados.has(clave(e)) : e.categoria === filtro));
   const lista = document.getElementById("lista");
   lista.replaceChildren();
-  if (!visibles.length) lista.append(nodo("p", "No hay eventos que mostrar.", "estado"));
+  if (!visibles.length) lista.append(nodo("p", "Aquí no hay ná todavía.", "estado"));
   let dia = null;
   for (const e of visibles) {
     if (e.fecha !== dia) { dia = e.fecha; lista.append(nodo("h2", tituloDia(dia))); }
     const a = nodo("article");
     a.append(nodo("h3", e.titulo), nodo("p", [e.hora, e.lugar, e.precio].filter(Boolean).join(" · "), "datos"));
     if (e.detalle) a.append(nodo("p", e.detalle));
-    if (e.dudoso) a.append(nodo("p", "Fecha u hora por comprobar", "duda"));
+    if (e.dudoso) a.append(nodo("p", "¡Ojo! Fecha u hora por comprobar", "duda"));
     const pie = nodo("div", "", "pie");
     const enlace = nodo(e.enlace ? "a" : "span", e.enlace ? "Ver publicación" : "");
     if (e.enlace) { enlace.href = e.enlace; enlace.target = "_blank"; enlace.rel = "noopener"; }
     const k = clave(e);
-    pie.append(enlace, boton(marcados.has(k) ? "★ Apuntado" : "☆ Me interesa", marcados.has(k), () => {
+    pie.append(enlace, boton(marcados.has(k) ? "★ ¡Voy!" : "☆ Me lo apunto", marcados.has(k), () => {
       marcados.has(k) ? marcados.delete(k) : marcados.add(k);
       try { localStorage.setItem("interesa", JSON.stringify([...marcados])); } catch {}
       pintar();
@@ -138,12 +138,12 @@ function pintar() {
 }
 const hoy = DATOS.eventos.filter(e => e.fecha === hoyLocal()).map(e => e.titulo + " (" + e.lugar + ")");
 document.getElementById("cinta").textContent =
-  "+++ " + (hoy.length ? "HOY: " + hoy.join(" ~ ") : "Hoy no hay nada en la agenda") + " +++";
+  "+++ ¡Bienvenío a la Agenda de Sevilla! +++ " + (hoy.length ? "HOY: " + hoy.join(" ~ ") : "Hoy no hay ná apuntao: tira pa la Alameda") + " +++";
 const vieja = (Date.parse(hoyLocal()) - Date.parse(DATOS.actualizada)) / 864e5;
 document.getElementById("actualizada").textContent = "Última actualización: " + tituloDia(DATOS.actualizada).toLowerCase();
 document.getElementById("aviso").textContent =
-  vieja > 2 ? "Lleva varios días sin actualizarse" :
-  DATOS.completa ? "" : "🚧 EN OBRAS: puede faltar algo 🚧";
+  vieja > 2 ? "¡Ojo! Lleva varios días sin actualizarse" :
+  DATOS.completa ? "" : "EN OBRAS: puede faltar algo";
 pintar();
 </script>
 </body>
