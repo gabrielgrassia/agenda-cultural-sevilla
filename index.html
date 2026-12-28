@@ -69,6 +69,7 @@ footer { text-align:center; padding:12px 10px 18px; font-size:.85rem; }
     <div style="text-align:center"><span class="aviso" id="aviso"></span></div>
     <nav id="filtros"></nav>
     <div id="lista"></div>
+    <p style="text-align:center"><button id="copiar">Copiar mis marcas</button></p>
   </main>
   <div class="azulejo"></div>
   <footer>
@@ -83,6 +84,19 @@ const clave = e => ["exposicion", "taller"].includes(e.categoria)
   ? [e.lugar, e.titulo].join("|") : [e.fecha, e.hora, e.titulo].join("|");
 let marcados = new Set();
 try { marcados = new Set(JSON.parse(localStorage.getItem("interesa") || "[]")); } catch {}
+let descartados = {};
+try { descartados = JSON.parse(localStorage.getItem("descartados") || "{}"); } catch {}
+function guardar() {
+  try {
+    localStorage.setItem("interesa", JSON.stringify([...marcados]));
+    localStorage.setItem("descartados", JSON.stringify(descartados));
+  } catch {}
+}
+function resumen() {
+  const si = DATOS.eventos.filter(e => marcados.has(clave(e)));
+  const linea = e => "- " + e.titulo + " | " + e.lugar + " | " + e.categoria;
+  return ["NO ME VA:", ...Object.values(descartados).map(linea), "", "ME VA:", ...si.map(linea)].join("\n");
+}
 let filtro = "todo";
 
 function nodo(etiqueta, texto, clase) {
@@ -108,11 +122,12 @@ function pintar() {
     .filter(e => e.fechas.length)
     .map(e => ({...e, fecha: e.fechas[0]}))
     .sort((a, b) => (a.fecha + (a.hora || "")).localeCompare(b.fecha + (b.hora || "")));
-  const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria))];
+  const cats = ["todo", "interesa", ...new Set(futuros.map(e => e.categoria)), "fuera"];
   document.getElementById("filtros").replaceChildren(...cats.map(c =>
-    boton(c === "todo" ? "Tó" : c === "interesa" ? "★ Lo mío" : NOMBRES[c] || c, c === filtro,
+    boton(c === "todo" ? "Tó" : c === "interesa" ? "★ Lo mío" : c === "fuera" ? "✕ Descartado" : NOMBRES[c] || c, c === filtro,
           () => { filtro = c; pintar(); })));
-  const visibles = futuros.filter(e => filtro === "todo" || (filtro === "interesa" ? marcados.has(clave(e)) : e.categoria === filtro));
+  const visibles = futuros.filter(e => filtro === "fuera" ? clave(e) in descartados :
+    !(clave(e) in descartados) && (filtro === "todo" || (filtro === "interesa" ? marcados.has(clave(e)) : e.categoria === filtro)));
   const lista = document.getElementById("lista");
   lista.replaceChildren();
   if (!visibles.length) lista.append(nodo("p", "Aquí no hay ná todavía.", "estado"));
@@ -129,11 +144,17 @@ function pintar() {
     const enlace = nodo(e.enlace ? "a" : "span", e.enlace ? "👉 Ver publicación" : "");
     if (e.enlace) { enlace.href = e.enlace; enlace.target = "_blank"; enlace.rel = "noopener"; }
     const k = clave(e);
-    pie.append(enlace, boton(marcados.has(k) ? "★ ¡Voy!" : "☆ Me lo apunto", marcados.has(k), () => {
+    const botones = nodo("span");
+    botones.append(boton(k in descartados ? "Recuperar" : "✕ No me va", k in descartados, () => {
+      if (k in descartados) delete descartados[k];
+      else { descartados[k] = {titulo: e.titulo, lugar: e.lugar, categoria: e.categoria}; marcados.delete(k); }
+      guardar(); pintar();
+    }), " ", boton(marcados.has(k) ? "★ ¡Voy!" : "☆ Me lo apunto", marcados.has(k), () => {
       marcados.has(k) ? marcados.delete(k) : marcados.add(k);
-      try { localStorage.setItem("interesa", JSON.stringify([...marcados])); } catch {}
-      pintar();
+      delete descartados[k];
+      guardar(); pintar();
     }));
+    pie.append(enlace, botones);
     a.append(pie);
     lista.append(a);
   }
@@ -141,6 +162,10 @@ function pintar() {
 const hoy = DATOS.eventos.filter(e => e.fecha === hoyLocal()).map(e => e.titulo + " (" + e.lugar + ")");
 document.getElementById("cinta").textContent =
   "+++ ¡Bienvenío a la Agenda de Sevilla! +++ " + (hoy.length ? "HOY: " + hoy.join(" ~ ") : "Hoy no hay ná apuntao: tira pa la Alameda") + " +++";
+document.getElementById("copiar").onclick = async ev => {
+  try { await navigator.clipboard.writeText(resumen()); ev.target.textContent = "Copiado: pégalo en el chat"; }
+  catch { prompt("Copia este texto:", resumen()); }
+};
 const cinta = document.getElementById("cinta");
 cinta.style.animationDuration = cinta.offsetWidth / 55 + "s";
 const vieja = (Date.parse(hoyLocal()) - Date.parse(DATOS.actualizada)) / 864e5;
